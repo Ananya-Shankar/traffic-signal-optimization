@@ -1,6 +1,7 @@
 #include <iostream>
 #include <queue>
 #include <vector>
+#include <climits>   // <-- ADD THIS
 using namespace std;
 
 // ---------------- VEHICLE ----------------
@@ -30,14 +31,17 @@ vector<int> dijkstra(int src, vector<vector<pair<int,int>>> &adj) {
     int n = adj.size();
     vector<int> dist(n, INT_MAX);
 
-    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq;
+    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
 
     dist[src] = 0;
     pq.push({0, src});
 
     while (!pq.empty()) {
-        auto [d, u] = pq.top();
+        pair<int,int> temp = pq.top();
         pq.pop();
+
+        int d = temp.first;
+        int u = temp.second;
 
         for (auto &edge : adj[u]) {
             int v = edge.first;
